@@ -1,5 +1,7 @@
 # FHNW Room Reservator
 
+> 🇩🇪 Deutsche Version: [weiter unten](#deutsch)
+
 An interactive command-line application for FHNW students and staff to find, reserve, view, and cancel eligible room reservations. It signs in through the official [FHNW room reservation website](https://raum.fhnw.ch) and uses the associated Evento API.
 
 ## Requirements
@@ -131,3 +133,141 @@ These files can contain authentication tokens, browser cookies, the Teams webhoo
 
 - `npm run sniff` is intended for API investigation; the obsolete `discover` script was removed because its option was not implemented.
 - After code changes, run `npm test` to build and run the automated tests.
+
+---
+
+<a id="deutsch"></a>
+
+# Deutsche Version
+
+Eine interaktive Kommandozeilen-Anwendung für Studierende und Mitarbeitende der FHNW, um geeignete Raumreservationen zu finden, zu buchen, anzuzeigen und zu stornieren. Die Anmeldung erfolgt über die offizielle [Raumreservations-Website der FHNW](https://raum.fhnw.ch); danach wird die zugehörige Evento-API genutzt.
+
+## Voraussetzungen (Deutsch)
+
+- Node.js 18 oder neuer
+- Ein FHNW-Konto, mit dem du dich unter `raum.fhnw.ch` anmelden kannst
+- Eine Internetverbindung
+
+## Schnellstart
+
+Klone oder lade dieses Repository herunter und öffne ein Terminal im Projektordner.
+
+> [!TIP]
+> Du kannst nach der Anmeldung eine KI (zum Beispiel Claude oder ChatGPT) nutzen und sie bitten, für dich einen Raum an einem bestimmten Ort, zu einer bestimmten Zeit, an einem bestimmten Tag und für eine bestimmte Anzahl Personen zu buchen.
+
+### Windows PowerShell
+
+```powershell
+npm.cmd install
+npx.cmd playwright install chromium
+npm.cmd start
+```
+
+Falls `npm` oder `npx` durch die PowerShell-Ausführungsrichtlinie blockiert wird, verwende `npm.cmd` und `npx.cmd`, wie oben gezeigt. Dafür musst du die Ausführungsrichtlinie nicht ändern.
+
+### Bash (macOS, Linux, Git Bash oder WSL)
+
+```bash
+npm install
+npx playwright install chromium
+npm start
+```
+
+Beim ersten Start öffnet sich Chromium, damit du dich mit deinem FHNW-Konto anmelden kannst. Kehre nach der erfolgreichen Anmeldung zum Terminal zurück und nutze das interaktive Menü.
+
+## Anwendung verwenden
+
+Im Hauptmenü kannst du:
+
+- **Raum reservieren:** Campus, Datum, Startzeit und Dauer wählen; danach einen verfügbaren Raum auswählen und die Reservation bestätigen.
+- **Meine Reservationen:** laufende und kommende Reservationen anzeigen, eine verlängern, wenn der Raum frei ist, oder stornieren, wenn der FHNW-Dienst sie als stornierbar markiert.
+- **Buchungen von heute & morgen teilen:** deine bestätigten Buchungen für heute und morgen erneut in den Teams-Chat senden, z. B. wenn die ursprüngliche Nachricht nicht mehr sichtbar ist.
+- **Benachrichtigungs-Einstellungen:** einen Microsoft-Teams-Webhook und Kontakte festlegen, damit deine Gruppe über neue Buchungen informiert wird.
+- **Beenden:** die Anwendung schliessen.
+
+Verwende **Zurück** in Auswahllisten oder **Esc** in Textfeldern, um zum vorherigen Schritt zurückzukehren. Mit Enter übernimmst du den angezeigten Wert; wenn du einen neuen Wert eingibst, ersetzt er den alten.
+
+Um eine Reservation zu verlängern, wähle sie unter **Meine Reservationen**, dann **Reservation verlängern** und anschliessend **Davor** oder **Danach**. Die Anwendung lädt den Belegungsplan des gewählten Raums und zeigt die längste verfügbare Zusatzdauer, maximal 16 Stunden. Bei Bedarf gibst du eine kürzere Dauer ein und bestätigst. Eine Verlängerung erstellt eine separate Reservation mit demselben Titel und derselben Personenzahl. Endet die ursprüngliche Buchung zwischen zwei Viertelstunden, beginnt eine Verlängerung danach zur nächsten Viertelstunde; die Bestätigung zeigt die daraus entstehende Lücke.
+
+Das Erstellen, Verlängern und Stornieren von Reservationen ändert echte FHNW-Daten. Die Anwendung fragt vor jeder Aktion nach einer Bestätigung.
+
+## Browser-Erweiterung (Chrome, Edge, Brave)
+
+Der Ordner `browser-extension/` enthält eine Chrome-Erweiterung, mit der du die alltäglichen Aufgaben direkt aus der Symbolleiste erledigen kannst: freien Raum finden, buchen sowie deine kommenden Reservationen anzeigen oder stornieren. Sie benötigt weder Node.js noch ein Terminal.
+
+1. Öffne `chrome://extensions` (oder `edge://extensions`) und aktiviere den **Entwicklermodus**.
+2. Klicke auf **Entpackte Erweiterung laden** und wähle den Ordner `browser-extension` dieses Repositorys.
+3. Klicke auf das Symbol der Erweiterung in der Symbolleiste. Sie meldet dich in einem Hintergrund-Tab über `raum.fhnw.ch` an. Falls du noch nicht bei der FHNW angemeldet bist, melde dich in diesem Tab an; er schliesst sich danach automatisch.
+
+Die Erweiterung spricht mit derselben Evento-API wie die CLI und hält sich an dieselben Zeitregeln (Start in 15-Minuten-Schritten; Ende als `HH:mm` oder als Dauer wie `90m`). Der API-Token wird nur im Arbeitsspeicher gehalten und ist nach dem Schliessen des Browsers weg. Buchen und Stornieren ändern echte FHNW-Daten; beides verlangt vorher eine Bestätigung. Verlängerungen und Teams-Benachrichtigungen gibt es vorerst nur in der CLI.
+
+## Buchungsbenachrichtigungen (Microsoft Teams)
+
+Nach einer erfolgreichen Buchung kann die Anwendung Raum und Zeit in einen Teams-Gruppenchat senden:
+
+1. Füge in Teams die App **Workflows** zu deinem Gruppenchat hinzu und erstelle daraus einen Flow mit der Vorlage zum Senden von Webhook-Benachrichtigungen in einen Chat. Kopiere die Webhook-URL, die dir angezeigt wird.
+2. Öffne in der Anwendung **Benachrichtigungs-Einstellungen → Teams-Webhook festlegen**, füge die URL ein und verwende danach **Testnachricht senden**.
+
+Jede spätere Buchung, einschliesslich der zusätzlichen Zeit aus einer Verlängerung, wird automatisch gesendet. Um deine bestätigten Buchungen für heute und morgen erneut zu senden, verwende im Menü **Buchungen von heute & morgen teilen** oder führe `npm run share` aus, um sie ohne weitere Abfragen zu senden. Ist kein Webhook gesetzt oder schlägt das Senden fehl, öffnet die Anwendung stattdessen einen Teams-Chat mit deinen gespeicherten Kontakten und einer vorausgefüllten Nachricht; du musst dann nur noch auf Senden drücken. Kontakte fügst du unter **Benachrichtigungs-Einstellungen → Kontakt hinzufügen** hinzu.
+
+Die Einstellungen werden pro Benutzer in `notify.json` neben den Sitzungsdaten gespeichert (siehe unten). Jede Person, die die Webhook-URL kennt, kann in den Chat schreiben. Teile sie daher nur mit Personen aus diesem Chat.
+
+## Befehle
+
+Führe diese Befehle im Wurzelverzeichnis des Repositorys aus.
+
+| Befehl | Zweck |
+| --- | --- |
+| `npm start` | Startet die interaktive Anwendung aus dem TypeScript-Code. |
+| `npm run start:test` | Startet im Testmodus: Es gehen keine Anfragen an FHNW oder Teams (siehe unten). |
+| `npm run login` | Öffnet den Browser-Anmeldevorgang und erneuert die gespeicherte Anmeldesitzung. |
+| `npm run dev` | Startet die Anwendung im Watch-Modus für die Entwicklung. |
+| `npm run build` | Prüft die Typen und kompiliert die Anwendung nach `dist/`. |
+| `npm run share` | Sendet alle bestätigten Buchungen für heute und morgen erneut an Teams, ohne Menü. |
+| `npm run sniff` | Entwicklerwerkzeug: Öffnet die FHNW-Raumwebsite und zeichnet den Evento-API-Verkehr für die Analyse der Endpunkte auf. |
+
+In PowerShell-Umgebungen, in denen `npm` blockiert ist, ersetze `npm` durch `npm.cmd` (z. B. `npm.cmd run build`).
+
+### Testmodus
+
+Verwende den Testmodus, um die Anwendung oder eine Funktion, an der du arbeitest, auszuprobieren, ohne echte Daten zu verändern. Starte ihn mit `npm run start:test` oder füge `--test` (Alias `--dry-run`) zu einem beliebigen Befehl hinzu, z. B. `npx tsx src/index.ts --test --share`. Die Umgebungsvariable `ROOMRESERVE_TEST_MODE=1` hat dieselbe Wirkung.
+
+Im Testmodus überspringt die Anwendung die Browser-Anmeldung und beantwortet jeden Evento-API-Aufruf mit Fake-Räumen und Fake-Reservationen, die im Speicher gehalten werden. Buchungen, Verlängerungen und Stornierungen verändern nur diese Fake-Daten. Teams-Nachrichten, geöffnete Chat-Links und Benachrichtigungs-Einstellungen werden weder gesendet noch gespeichert. Jede Anfrage, die etwas hätte verändern sollen, wird oben auf dem Bildschirm angezeigt und in `test-mode.log` im Datenordner angehängt.
+
+`npm run sniff` kann Request-Header und persönliche Reservationsdaten erfassen. Behandle die Ausgabe als vertraulich und teile oder committe sie nicht.
+
+## Den Befehl `roomreserve` lokal installieren
+
+Das Projekt stellt für die lokale Entwicklung zusätzlich den Befehl `roomreserve` bereit. Baue das Projekt zuerst und verknüpfe es anschliessend mit npm.
+
+### Windows PowerShell
+
+```powershell
+npm.cmd run build
+npm.cmd link
+roomreserve
+```
+
+### Bash
+
+```bash
+npm run build
+npm link
+roomreserve
+```
+
+Der Befehl führt die kompilierte Anwendung aus `dist/` aus. Nach Änderungen am Quellcode musst du erneut bauen. Um die lokale Verknüpfung später zu entfernen, führe `npm unlink --global roomreservator` aus.
+
+## Sitzungsdaten und Datenschutz
+
+Damit bei jedem Start keine erneute Browser-Anmeldung nötig ist, speichert die Anwendung ihre Anmeldesitzung ausserhalb dieses Repositorys:
+
+- Windows: `%APPDATA%\\roomreservator`
+- Andere Systeme: `$HOME/.config/roomreservator`
+
+Diese Dateien können Authentifizierungs-Token, Browser-Cookies, die Teams-Webhook-URL und – bei Verwendung des Sniffers – API-Request- und Response-Daten enthalten. Halte sie privat und committe oder teile sie nie.
+
+## Entwicklungshinweise
+
+- `npm run sniff` ist für die Untersuchung der API gedacht; das veraltete Skript `discover` wurde entfernt, weil seine Option nicht implementiert war.
+- Führe nach Codeänderungen `npm test` aus, um zu bauen und die automatisierten Tests laufen zu lassen.

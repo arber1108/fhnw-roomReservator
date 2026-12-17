@@ -22,7 +22,7 @@ This is a small, early-stage project. The source of truth is the code in `src/`;
 - `src/auth.ts`: Playwright-based SSO login, session/token caching, and API header construction.
 - `src/api.ts`: FHNW Evento API client. Fetches buildings and available rooms, creates/deletes reservations, and fetches the current user's reservations.
 - `src/ui.ts`: All prompts, input parsing, confirmation screens, and terminal tables.
-- `src/locations.ts`: Hard-coded supported FHNW campuses and Evento site/building IDs.
+- `src/locations.ts`: Hard-coded supported FHNW campuses and Evento site/building IDs. Documented in `docs/locations.md`; keep it in sync.
 - `src/notify.ts`: Booking notifications. Stores contacts and the Teams webhook URL, posts an Adaptive Card to a Teams Workflows webhook, and builds the Teams chat-link fallback.
 - `src/paths.ts`: Shared local data directory (`DATA_DIR`) used by auth and notifications.
 - `src/types.ts`: Interfaces for API payloads and local auth/site state. API field names intentionally retain their PascalCase spelling.

@@ -131,3 +131,4 @@ These files can contain authentication tokens, browser cookies, the Teams webhoo
 
 - `npm run sniff` is intended for API investigation; the obsolete `discover` script was removed because its option was not implemented.
 - After code changes, run `npm test` to build and run the automated tests.
+- How the app calls the FHNW Evento API, with diagrams: [docs/api-calls.md](docs/api-calls.md).
